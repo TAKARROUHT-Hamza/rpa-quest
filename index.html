@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RPA Quest · apprendre la RPA, du débutant à l'expert</title>
+<meta name="description" content="Un cours de RPA en forme de jeu vidéo pixel : robots logiciels, Power Automate Desktop, UiPath, n8n, exceptions, sécurité et pilotage. Du débutant à l'expert.">
+<meta name="theme-color" content="#1a1c2c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='12' height='8' fill='%2394b0c2'/%3E%3Crect x='3' y='3' width='10' height='5' fill='%231a1c2c'/%3E%3Crect x='4' y='4' width='2' height='2' fill='%2373eff7'/%3E%3Crect x='10' y='4' width='2' height='2' fill='%2373eff7'/%3E%3Crect x='7' y='0' width='2' height='2' fill='%23ffcd75'/%3E%3Crect x='4' y='11' width='8' height='4' fill='%233b5dc9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Pixelify+Sans:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+<a class="saut" href="#carte">Aller à la carte des niveaux</a>
+
+<!-- ============ HUD ============ -->
+<header class="hud">
+  <a class="hud-logo" href="#haut" aria-label="RPA Quest, retour en haut">
+    <span data-sprite="robot" data-echelle="2" data-anim="robot2"></span>
+    <span class="hud-titre">RPA QUEST</span>
+  </a>
+  <div class="hud-xp" aria-live="polite">
+    <span class="hud-rang" id="hud-rang">Stagiaire</span>
+    <span class="xp-barre" role="progressbar" aria-label="Expérience" aria-valuemin="0" aria-valuemax="610" aria-valuenow="0" id="xp-barre"><span class="xp-rempli" id="xp-rempli"></span></span>
+    <span class="hud-nombre"><span id="hud-xp">0</span> XP</span>
+  </div>
+  <div class="hud-actions">
+    <a class="px-btn petit" href="#carte">Carte</a>
+    <button class="px-btn petit" id="btn-son" type="button" aria-pressed="false" aria-label="Activer le son">♪ off</button>
+  </div>
+</header>
+
+<main id="haut">
+
+<!-- ============ ÉCRAN TITRE ============ -->
+<section class="titre-ecran">
+  <div class="titre-texte">
+    <p class="surtitre">Un cours en 10 niveaux + 1 boss</p>
+    <h1><span class="t-rpa">RPA</span> <span class="t-quest">QUEST</span></h1>
+    <p class="accroche">Apprends à créer des <strong>robots logiciels</strong> qui font à ta place les tâches répétitives de l'ordinateur. Du tout premier clic jusqu'au niveau expert : sécurité, exceptions, pilotage et IA.</p>
+    <div class="titre-boutons">
+      <a class="px-btn jaune" href="#n1" id="btn-continuer">▶ Commencer</a>
+      <a class="px-btn" href="#carte">Voir la carte</a>
+    </div>
+    <p class="clignote" aria-hidden="true">— APPUIE SUR START —</p>
+  </div>
+  <figure class="scene-cadre">
+    <canvas id="scene" width="320" height="128" aria-label="Animation : un humain recopie des factures à la main pendant que le robot Bip en traite des dizaines sur un tapis roulant."></canvas>
+    <figcaption class="scene-compteurs">
+      <span><span class="pastille humain"></span>Humain : <b id="cpt-humain" class="num">0</b> factures</span>
+      <span><span class="pastille robot"></span>Bip, le robot : <b id="cpt-robot" class="num">0</b> factures</span>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ============ CARTE ============ -->
+<section class="bloc-carte" id="carte" aria-labelledby="carte-titre">
+  <h2 class="titre-section" id="carte-titre">Carte du monde</h2>
+  <p class="sous-titre">Chaque niveau a une mission. Réussis-la pour gagner de l'XP et une étoile. Ta progression reste enregistrée dans ce navigateur.</p>
+  <div class="carte">
+    <div class="ile ile-debutant">
+      <p class="ile-nom">Débutant</p>
+      <ol class="ile-noeuds">
+        <li><a class="noeud" href="#n1" data-noeud="n1"><span class="noeud-num">1</span><span class="noeud-nom">Le robot qui imite</span></a></li>
+        <li><a class="noeud" href="#n2" data-noeud="n2"><span class="noeud-num">2</span><span class="noeud-nom">Le bon outil</span></a></li>
+        <li><a class="noeud" href="#n3" data-noeud="n3"><span class="noeud-num">3</span><span class="noeud-nom">Familles de robots</span></a></li>
+      </ol>
+    </div>
+    <div class="ile ile-inter">
+      <p class="ile-nom">Intermédiaire</p>
+      <ol class="ile-noeuds">
+        <li><a class="noeud" href="#n4" data-noeud="n4"><span class="noeud-num">4</span><span class="noeud-nom">Le bon candidat</span></a></li>
+        <li><a class="noeud" href="#n5" data-noeud="n5"><span class="noeud-num">5</span><span class="noeud-nom">Concevoir</span></a></li>
+        <li><a class="noeud" href="#n6" data-noeud="n6"><span class="noeud-num">6</span><span class="noeud-nom">Les briques</span></a></li>
+      </ol>
+    </div>
+    <div class="ile ile-avance">
+      <p class="ile-nom">Avancé</p>
+      <ol class="ile-noeuds">
+        <li><a class="noeud" href="#n7" data-noeud="n7"><span class="noeud-num">7</span><span class="noeud-nom">Construis ton robot</span></a></li>
+        <li><a class="noeud" href="#n8" data-noeud="n8"><span class="noeud-num">8</span><span class="noeud-nom">Quand ça casse</span></a></li>
+      </ol>
+    </div>
+    <div class="ile ile-expert">
+      <p class="ile-nom">Expert</p>
+      <ol class="ile-noeuds">
+        <li><a class="noeud" href="#n9" data-noeud="n9"><span class="noeud-num">9</span><span class="noeud-nom">Sécurité</span></a></li>
+        <li><a class="noeud" href="#n10" data-noeud="n10"><span class="noeud-num">10</span><span class="noeud-nom">Piloter</span></a></li>
+      </ol>
+    </div>
+    <div class="ile ile-boss">
+      <p class="ile-nom">Boss final</p>
+      <a class="noeud noeud-chateau" href="#boss" data-noeud="boss"><span data-sprite="chateau" data-echelle="3"></span><span class="noeud-nom">Le Bug Géant</span></a>
+    </div>
+  </div>
+  <p class="carte-pied"><button type="button" class="lien-discret" id="btn-reset">Effacer ma progression</button></p>
+</section>
+
+<!-- ============ NIVEAU 1 ============ -->
+<section class="niveau tier-debutant" id="n1" aria-labelledby="n1-titre">
+  <header class="niveau-tete">
+    <p class="niveau-num">Niveau 1 · Débutant</p>
+    <h2 id="n1-titre">Le robot qui imite</h2>
+  </header>
+
+  <div class="bip">
+    <span class="bip-tete" data-sprite="robot" data-echelle="3" data-anim="robot2"></span>
+    <p class="bip-texte" data-typer>Salut ! Moi, c'est Bip, un robot logiciel. Je n'ai ni bras ni roues : je vis dans l'ordinateur et je refais ce que tu fais à l'écran. En plus vite, et sans jamais m'ennuyer.</p>
+  </div>
+
+  <div class="grille-2">
+    <div class="panneau">
+      <h3>C'est quoi, la RPA ?</h3>
+      <p><strong>RPA</strong> veut dire <em>Robotic Process Automation</em> : automatisation des processus par des robots. Le « robot » n'est pas une machine en métal. C'est un <strong>programme</strong> qui utilise les logiciels comme un humain : il clique, il tape, il copie-colle, il lit un fichier Excel, il envoie un e-mail.</p>
+      <p>Il passe <strong>par l'écran</strong>, comme toi. On n'a donc pas besoin de modifier les applications de l'entreprise, même les vieilles.</p>
+    </div>
+    <div class="panneau">
+      <h3>Ce qu'il sait bien faire</h3>
+      <ul class="liste-px">
+        <li><b>Les tâches répétitives</b> : la même chose 50, 500, 5 000 fois.</li>
+        <li><b>Les règles claires</b> : « si le montant dépasse 1 000 €, demander une validation ».</li>
+        <li><b>Sans fatigue</b> : pas de faute de frappe, 24 h/24, chaque action tracée.</li>
+      </ul>
+      <p class="note">Ce qu'il ne sait pas faire seul : juger, deviner, comprendre un texte libre. Pour ça, on lui ajoute de l'IA (niveau 10).</p>
+    </div>
+  </div>
+
+  <div class="mission" data-mission="n1">
+    <p class="mission-tag">Mission 1</p>
+    <h3>Recopier 5 factures dans le logiciel</h3>
+    <p>C'est la tâche typique d'un robot : lire une ligne dans Excel, la saisir dans un formulaire, cliquer sur « Enregistrer », recommencer. Lance les deux modes et compare.</p>
+    <div class="demo-copie" id="demo-copie">
+      <div class="fenetre">
+        <p class="fenetre-barre"><span>factures.xlsx</span></p>
+        <div class="fenetre-corps defile">
+          <table class="tableur" id="tableur">
+            <thead><tr><th>N°</th><th>Fournisseur</th><th class="droite">Montant €</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="fleche-demo" aria-hidden="true">→</div>
+      <div class="fenetre">
+        <p class="fenetre-barre"><span>Logiciel de compta</span></p>
+        <div class="fenetre-corps formulaire-demo">
+          <label>N° facture<span class="champ" id="f-num"></span></label>
+          <label>Fournisseur<span class="champ" id="f-four"></span></label>
+          <label>Montant €<span class="champ" id="f-mont"></span></label>
+          <span class="faux-bouton" id="f-btn">Enregistrer</span>
+          <p class="enregistrees">Enregistrées : <b id="f-cpt" class="num">0</b>/5</p>
+        </div>
+      </div>
+      <span class="curseur" id="curseur" aria-hidden="true"></span>
+    </div>
+    <div class="demo-commandes">
+      <button class="px-btn" type="button" id="btn-humain">▶ Mode humain</button>
+      <button class="px-btn bleu" type="button" id="btn-robot">▶ Mode robot</button>
+      <p class="chrono">Temps réel simulé : <b id="chrono" class="num">00:00</b></p>
+    </div>
+    <div class="resultat-duel" id="resultat-duel" aria-live="polite"></div>
+  </div>
+
+  <h3 class="titre-bloc">Le vocabulaire de base <span class="aide-titre">touche une carte pour la retourner</span></h3>
+  <div class="cartes-vocab" id="cartes-vocab"></div>
+
+  <div class="butin">
+    <p class="butin-tag">À retenir</p>
+    <ul>
+      <li>La RPA <b>imite l'utilisateur</b> à l'écran et applique des règles écrites à l'avance.</li>
+      <li>Elle vise les tâches <b>répétitives, en volume, avec des règles claires</b>.</li>
+      <li>Un robot ne pense pas : <b>il exécute</b>. S'il ne connaît pas la règle, il s'arrête ou passe la main.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ NIVEAU 2 ============ -->
+<section class="niveau tier-debutant" id="n2" aria-labelledby="n2-titre">
+  <header class="niveau-tete">
+    <p class="niveau-num">Niveau 2 · Débutant</p>
+    <h2 id="n2-titre">Le bon outil pour le bon job</h2>
+  </header>
+  <div class="bip">
+    <span class="bip-tete" data-sprite="robot" data-echelle="3" data-anim="robot2"></span>
+    <p class="bip-texte" data-typer>Je ne suis pas toujours la bonne réponse ! Avant de m'appeler, on vérifie qu'il n'existe pas plus simple, ou plus solide.</p>
+  </div>
+
+  <div class="armes">
+    <article class="arme">
+      <p class="arme-nom">Script</p>
+      <p>Un petit programme (Python, VBA) écrit pour une tâche technique.</p>
+      <p class="arme-quand"><b>Quand :</b> une tâche ponctuelle. Ex. renommer 5 000 fichiers une seule fois.</p>
+    </article>
+    <article class="arme">
+      <p class="arme-nom">API</p>
+      <p>Deux logiciels se parlent directement, sans passer par l'écran.</p>
+      <p class="arme-quand"><b>Quand :</b> le logiciel propose une API fiable. C'est toujours le premier choix.</p>
+    </article>
+    <article class="arme arme-vedette">
+      <p class="arme-nom">RPA</p>
+      <p>Le robot manipule l'interface, comme un humain.</p>
+      <p class="arme-quand"><b>Quand :</b> pas d'API, vieux logiciel, saisie répétitive entre plusieurs applications.</p>
+    </article>
+    <article class="arme">
+      <p class="arme-nom">BPM</p>
+      <p>On redessine tout le circuit d'un processus entre services.</p>
+      <p class="arme-quand"><b>Quand :</b> le problème vient du circuit (5 services, 12 jours de validation), pas de la saisie.</p>
+    </article>
+    <article class="arme">
+      <p class="arme-nom">IA</p>
+      <p>Apprend, classe, prédit, lit des textes et des images.</p>
+      <p class="arme-quand"><b>Quand :</b> données non structurées : e-mails libres, PDF variés, avis clients.</p>
+    </article>
+    <article class="arme">
+      <p class="arme-nom">Agent IA</p>
+      <p>Une IA qui raisonne et enchaîne des actions, souvent avec des robots comme outils.</p>
+      <p class="arme-quand"><b>Quand :</b> des cas qui demandent de comprendre puis d'agir, avec un humain qui valide.</p>
+    </article>
+  </div>
+
+  <p class="regle-or"><span data-sprite="etoile" data-echelle="3"></span><span>Règle d'or : <b>si une API fiable existe, on l'utilise avant tout robot.</b> La RPA, c'est pour quand l'écran est le seul chemin.</span></p>
+
+  <div class="mission" data-mission="n2">
+    <p class="mission-tag">Mission 2</p>
+    <h3>Choisis la bonne arme</h3>
+    <p>Six situations réelles. Pour chacune, quelle approche ?</p>
+    <div class="quiz" id="quiz-n2"></div>
+  </div>
+
+  <div class="butin">
+    <p class="butin-tag">À retenir</p>
+    <ul>
+      <li>API d'abord, robot ensuite : l'API ne casse pas quand l'écran change.</li>
+      <li>Le script pour l'unique, la RPA pour le répétitif, le BPM pour le circuit, l'IA pour le flou.</li>
+      <li>Ces approches <b>se combinent</b> : l'IA lit l'e-mail, le robot saisit la commande.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ NIVEAU 3 ============ -->
+<section class="niveau tier-debutant" id="n3" aria-labelledby="n3-titre">
+  <header class="niveau-tete">
+    <p class="niveau-num">Niveau 3 · Débutant</p>
+    <h2 id="n3-titre">Les familles de robots</h2>
+  </header>
+  <div class="bip">
+    <span class="bip-tete" data-sprite="robot" data-echelle="3" data-anim="robot2"></span>
+    <p class="bip-texte" data-typer>On ne me range pas tous dans la même boîte. Deux questions suffisent : qui me lance ? Et qu'est-ce que je fais de mes journées ?</p>
+  </div>
+
+  <h3 class="titre-bloc">Qui lance le robot ?</h3>
+  <div class="grille-3">
+    <div class="panneau type-robot">
+      <div class="mini-scene" aria-hidden="true"><span data-sprite="humain" data-echelle="3"></span><span data-sprite="robot" data-echelle="3"></span></div>
+      <h4>Assisté <span class="en">attended</span></h4>
+      <p>Il travaille <b>à côté de l'utilisateur</b>, sur son poste. C'est l'humain qui clique sur « lancer ».</p>
+      <p class="exemple">Ex. : un conseiller au téléphone lance le robot qui pré-remplit le dossier client.</p>
+    </div>
+    <div class="panneau type-robot">
+      <div class="mini-scene nuit" aria-hidden="true"><span data-sprite="robot" data-echelle="3" data-anim="robot2"></span></div>
+      <h4>Non assisté <span class="en">unattended</span></h4>
+      <p>Il tourne <b>seul sur un serveur</b>, à heure fixe ou quand un événement arrive.</p>
+      <p class="exemple">Ex. : chaque nuit à 2 h, il traite toutes les factures du jour.</p>
+    </div>
+    <div class="panneau type-robot">
+      <div class="mini-scene" aria-hidden="true"><span data-sprite="robot" data-echelle="3"></span><span data-sprite="humain" data-echelle="3"></span></div>
+      <h4>Hybride</h4>
+      <p>Une partie seule, une partie avec <b>validation humaine</b>.</p>
+      <p class="exemple">Ex. : le robot traite tout, mais un humain valide les cas bizarres.</p>
+    </div>
+  </div>
+
+  <h3 class="titre-bloc">Que fait le robot ?</h3>
+  <div class="grille-3">
+    <div class="panneau"><h4>Probot</h4><p>Exécute des <b>règles</b> sur des données bien rangées.</p><p class="exemple">Ex. : saisir des factures.</p></div>
+    <div class="panneau"><h4>Knowbot</h4><p>Cherche, <b>collecte</b> et range de l'information.</p><p class="exemple">Ex. : relever chaque matin les prix des concurrents.</p></div>
+    <div class="panneau"><h4>Chatbot</h4><p><b>Dialogue</b> en langage naturel et peut déclencher des actions.</p><p class="exemple">Ex. : « Où en est ma facture ? »</p></div>
+  </div>
+  <p class="note centre">Ils font équipe : le chatbot recueille la demande, le probot va chercher la réponse dans le logiciel.</p>
+
+  <h3 class="titre-bloc">Comment s'organise une plateforme RPA</h3>
+  <div class="archi" id="archi">
+    <div class="archi-case"><p class="archi-nom">Studio</p><p>On <b>conçoit</b> le robot : on assemble les actions, on teste pas à pas.</p></div>
+    <div class="archi-fil"><span class="paquet"></span></div>
+    <div class="archi-case"><p class="archi-nom">Orchestrateur</p><p>On <b>pilote</b> : planning, mots de passe, files de travail, journaux.</p></div>
+    <div class="archi-fil"><span class="paquet"></span></div>
+    <div class="archi-case"><p class="archi-nom">Robot</p><p>Il <b>exécute</b> sur un poste ou un serveur et renvoie son journal.</p></div>
+  </div>
+  <p class="note centre">Exemple UiPath : Studio → Orchestrator → Robot. Le robot ne décide rien : l'orchestrateur le commande.</p>
+
+  <div class="mission" data-mission="n3">
+    <p class="mission-tag">Mission 3</p>
+    <h3>Range chaque robot dans sa famille</h3>
+    <div class="quiz" id="quiz-n3"></div>
+  </div>
+
+  <div class="butin">
+    <p class="butin-tag">À retenir</p>
+    <ul>
+      <li>Assisté, non assisté, hybride : ça dépend de <b>qui déclenche</b> et <b>qui valide</b>.</li>
+      <li>Probot = règles, knowbot = information, chatbot = conversation.</li>
+      <li>Concevoir (studio), piloter (orchestrateur), exécuter (robot).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ NIVEAU 4 ============ -->
+<section class="niveau tier-inter" id="n4" aria-labelledby="n4-titre">
+  <header class="niveau-tete">
+    <p class="niveau-num">Niveau 4 · Intermédiaire</p>
+    <h2 id="n4-titre">Trouver le bon candidat</h2>
+  </header>
+  <div class="bip">
+    <span class="bip-tete" data-sprite="robot" data-echelle="3" data-anim="robot2"></span>
+    <p class="bip-texte" data-typer>Tout ne mérite pas un robot. Si on m'automatise un processus bancal, je ferai les mêmes erreurs… mais beaucoup plus vite.</p>
+  </div>
+
+  <div class="grille-2">
+    <div class="panneau">
+      <h3>Le bon candidat</h3>
+      <ul class="liste-ok">
+        <li>Basé sur des <b>règles claires</b>, écrites</li>
+        <li><b>Répétitif</b>, avec du volume</li>
+        <li>Des <b>données structurées</b> (tableaux, champs)</li>
+        <li><b>Stable</b> : peu de changements prévus</li>
+        <li><b>Numérique</b> de bout en bout</li>
+      </ul>
+    </div>
+    <div class="panneau">
+      <h3>À éviter</h3>
+      <ul class="liste-ko">
+        <li>Un <b>jugement</b> subjectif (« ce client a l'air sérieux »)</li>
+        <li>Un <b>faible volume</b> : 3 dossiers par mois</li>
+        <li>Du <b>papier</b> non numérisé</li>
+        <li>Un processus qui <b>change</b> tout le temps</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="panneau outil-score" id="outil-score">
+    <h3>Outil : la grille de score</h3>
+    <p>On note chaque critère de 1 (défavorable) à 5 (favorable). Au-delà de <b>20 sur 30</b>, le processus est retenu. Essaie avec un exemple, puis bouge les curseurs.</p>
+    <div class="presets">
+      <button class="px-btn petit" type="button" data-preset="factures">Factures fournisseurs</button>
+      <button class="px-btn petit" type="button" data-preset="reclam">Réclamations en texte libre</button>
+      <button class="px-btn petit" type="button" data-preset="rapport">Rapport annuel</button>
+    </div>
+    <div class="score-grille" id="score-grille"></div>
+    <div class="score-total">
+      <div class="jauge" aria-hidden="true"><span class="jauge-rempli" id="jauge-score"></span><span class="jauge-seuil"></span></div>
+      <p class="score-verdict" id="score-verdict" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="mission" data-mission="n4">
+    <p class="mission-tag">Mission 4</p>
+    <h3>Robot ou pas robot ?</h3>
+    <div class="quiz" id="quiz-n4"></div>
+  </div>
+
+  <div class="butin">
+    <p class="butin-tag">À retenir</p>
+    <ul>
+      <li>On choisit avec une <b>grille mesurable</b>, pas au feeling.</li>
+      <li>Volume, règles, données, stabilité, erreurs, gain : six critères notés de 1 à 5.</li>
+      <li>Le même barème pour tous les processus permet de les <b>comparer</b> et de commencer par le meilleur.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ NIVEAU 5 ============ -->
+<section class="niveau tier-inter" id="n5" aria-labelledby="n5-titre">
+  <header class="niveau-tete">
+    <p class="niveau-num">Niveau 5 · Intermédiaire</p>
+    <h2 id="n5-titre">Concevoir avant de coder</h2>
+  </header>
+  <div class="bip">
+    <span class="bip-tete" data-sprite="robot" data-echelle="3" data-anim="robot2"></span>
+    <p class="bip-texte" data-typer>Un bon robot se décide sur le papier avant de se construire. Si tu ne sais pas expliquer le processus à un humain, tu ne pourras pas me l'expliquer non plus.</p>
+  </div>
+
+  <ol class="quete">
+    <li><span class="quete-num">1</span><div><b>Cartographier</b><p>Les étapes, les personnes, les logiciels, les données, les volumes.</p></div></li>
+    <li><span class="quete-num">2</span><div><b>Observer</b><p>Regarder les gens travailler : le réel diffère souvent de la procédure écrite.</p></div></li>
+    <li><span class="quete-num">3</span><div><b>Simplifier</b><p>Supprimer les étapes inutiles <em>avant</em> d'automatiser.</p></div></li>
+    <li><span class="quete-num">4</span><div><b>Cibler</b><p>Décider ce que fait le robot, et ce qui reste humain.</p></div></li>
+  </ol>
+  <p class="note centre">On passe de l'<b>as-is</b> (comment on fait aujourd'hui) au <b>to-be</b> (comment on fera demain avec le robot).</p>
+
+  <h3 class="titre-bloc">Le PDD, la fiche d'identité du processus</h3>
+  <p class="intro-bloc">Le <b>PDD</b> (<em>Process Definition Document</em>) décrit le processus tel qu'il se fait aujourd'hui. Le métier le valide <b>avant</b> qu'on commence le robot.</p>
+  <div class="defile">
+    <table class="table-px">
+      <thead><tr><th>Rubrique</th><th>La question</th><th>Exemple : factures</th></tr></thead>
+      <tbody>
+        <tr><td>1. Objectif et déclencheur</td><td>Pourquoi ? Qu'est-ce qui le lance ?</td><td>Réception d'une facture</td></tr>
+        <tr><td>2. Applications</td><td>Quels logiciels, quels accès ?</td><td>Messagerie, logiciel de compta</td></tr>
+        <tr><td>3. Données</td><td>Quoi en entrée, quoi en sortie ?</td><td>Facture → écriture comptable</td></tr>
+        <tr><td>4. Étapes et règles</td><td>Le pas à pas, les conditions</td><td>Lire, contrôler, saisir</td></tr>
+        <tr><td>5. Exceptions</td><td>Les cas hors règle, la reprise</td><td>Écart de montant → comptable</td></tr>
+        <tr><td>6. Volume et gain</td><td>Combien, combien de temps ?</td><td>800 par mois, 10 min chacune</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mission" data-mission="n5">
+    <p class="mission-tag">Mission 5</p>
+    <h3>Suis la facture dans le diagramme</h3>
+    <p>Un diagramme de flux : un début, des actions, <b>une décision par règle</b>, un chemin d'erreur pour chaque « non », une fin. Envoie les deux factures et regarde leur chemin.</p>
+    <div class="flux" id="flux">
+      <div class="flux-noeud forme-rond" data-n="debut">Début</div>
+      <div class="flux-noeud" data-n="lire">Lire la facture</div>
+      <div class="flux-noeud forme-losange" data-n="regle"><span>Règles OK ?</span></div>
+      <div class="flux-noeud" data-n="saisie">Saisie dans le logiciel</div>
+      <div class="flux-noeud forme-rond" data-n="fin">Fin</div>
+      <div class="flux-noeud forme-alerte" data-n="exception">Exception : envoyée à un humain</div>
+      <svg class="flux-fils" aria-hidden="true"></svg>
+      <span class="flux-jeton" aria-hidden="true" data-sprite="doc" data-echelle="3"></span>
+    </div>
+    <div class="demo-commandes">
+      <button class="px-btn vert" type="button" data-facture="ok">▶ Facture complète</button>
+      <button class="px-btn rouge" type="button" data-facture="ko">▶ Facture sans n° de commande</button>
+    </div>
+    <p class="flux-message" id="flux-message" aria-live="polite"></p>
+  </div>
+
+  <div class="butin">
+    <p class="butin-tag">À retenir</p>
+    <ul>
+      <li>As-is → simplifier → to-be : <b>on n'automatise pas ce qu'on ne comprend pas</b>.</li>
+      <li>Le PDD est le contrat entre le métier et l'équipe qui construit le robot.</li>
+      <li>Dans le diagramme, <b>chaque « non » a son chemin</b>. Aucun cas ne reste sans réponse.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ NIVEAU 6 ============ -->
+<section class="niveau tier-inter" id="n6" aria-labelledby="n6-titre">
+  <header class="niveau-tete">
+    <p class="niveau-num">Niveau 6 · Intermédiaire</p>
+    <h2 id="n6-titre">Les briques du robot</h2>
+  </header>
+  <div class="bip">
+    <span class="bip-tete" data-sprite="robot" data-echelle="3" data-anim="robot2"></span>
+    <p class="bip-texte" data-typer>Dans Power Automate Desktop, UiPath ou n8n, on ne code presque pas : on empile des blocs, appelés actions ou activités. Voici ceux qu'on utilise tout le temps.</p>
+  </div>
+
+  <div class="briques" id="briques"></div>
+
+  <h3 class="titre-bloc">Par où le robot entre dans un logiciel</h3>
+  <p class="intro-bloc">Du plus solide au plus fragile. On prend toujours la marche la plus haute possible.</p>
+  <ol class="echelle">
+    <li style="--i:0"><b>API ou connecteur</b><span>Échange direct de données, indépendant de l'écran.</span></li>
+    <li style="--i:1"><b>Base de données</b><span>Lecture et écriture directes. Demande des droits d'accès.</span></li>
+    <li style="--i:2"><b>Interface, par sélecteurs</b><span>Clics et saisies. Sensible aux changements d'écran.</span></li>
+    <li style="--i:3"><b>Reconnaissance d'image</b><span>Cherche une image à l'écran. Dernier recours.</span></li>
+  </ol>
+
+  <div class="mission" data-mission="n6">
+    <p class="mission-tag">Mission 6</p>
+    <h3>Sélecteur contre coordonnées</h3>
+    <p>Pour cliquer sur un bouton, un robot peut viser une <b>position à l'écran</b> (x, y)… ou reconnaître le bouton grâce à un <b>sélecteur</b>, sa « carte d'identité » dans la page. Fais la mise à jour du logiciel et regarde qui survit.</p>
+    <div class="duel-selecteur">
+      <div class="duel-cote">
+        <p class="duel-titre">Robot A · vise x = <span class="num" id="coord-x">?</span>, y = <span class="num" id="coord-y">?</span></p>
+        <div class="mini-ecran" id="ecran-a"></div>
+        <p class="duel-etat" id="etat-a" aria-live="polite">—</p>
+      </div>
+      <div class="duel-cote">
+        <p class="duel-titre">Robot B · cherche <code>bouton « Enregistrer »</code></p>
+        <div class="mini-ecran" id="ecran-b"></div>
+        <p class="duel-etat" id="etat-b" aria-live="polite">—</p>
+      </div>
+    </div>
+    <div class="demo-commandes">
+      <button class="px-btn" type="button" id="btn-sel-1">1. ▶ Version actuelle</button>
+      <button class="px-btn jaune" type="button" id="btn-sel-2">2. ▶ Après la mise à jour</button>
+    </div>
+  </div>
+
+  <h3 class="titre-bloc">À quoi ça ressemble en vrai</h3>
+  <p class="intro-bloc">Des captures de vrais robots construits pendant un projet de formation. Touche une image pour l'agrandir.</p>
+  <div class="galerie">
+    <button type="button" class="vignette" data-grand="img/pad-flux.jpg" data-legende="Power Automate Desktop : à gauche la liste des actions, au centre le flux, une action par ligne. Ici, les variables de configuration du robot."><img src="img/pad-flux.jpg" alt="Power Automate Desktop, flux avec des actions Définir une variable" loading="lazy" width="1200" height="688"><span>PAD · le flux</span></button>
+    <button type="button" class="vignette" data-grand="img/pad-excel.jpg" data-legende="L'action « Lire à partir de la feuille de calcul Excel » : elle range tout le tableau dans une variable, ici TableReclamations. Les variables du robot sont listées à droite."><img src="img/pad-excel.jpg" alt="Fenêtre Lire à partir de la feuille de calcul Excel dans PAD" loading="lazy" width="1200" height="688"><span>PAD · lire Excel</span></button>
+    <button type="button" class="vignette" data-grand="img/pad-boucle.jpg" data-legende="L'action « For each » : pour chaque ligne de TableCommandes, le robot met la ligne dans la variable Cmd et refait les actions du bloc."><img src="img/pad-boucle.jpg" alt="Fenêtre For each dans PAD" loading="lazy" width="1200" height="688"><span>PAD · la boucle</span></button>
+    <button type="button" class="vignette" data-grand="img/pad-variables.jpg" data-legende="Le robot en cours d'exécution : les conditions If / Else s'enchaînent et le volet Variables montre les valeurs en direct. Idéal pour comprendre un bug."><img src="img/pad-variables.jpg" alt="PAD en cours d'exécution avec le volet Variables" loading="lazy" width="1200" height="688"><span>PAD · exécution</span></button>
+    <button type="button" class="vignette" data-grand="img/n8n-workflow.jpg" data-legende="n8n : un workflow sans code. Un formulaire reçoit un fichier CSV, le lit, prépare les lignes, les range dans une table puis affiche un message de fin."><img src="img/n8n-workflow.jpg" alt="Workflow n8n avec six nœuds reliés" loading="lazy" width="1200" height="581"><span>n8n · workflow</span></button>
+    <button type="button" class="vignette" data-grand="img/n8n-agent.jpg" data-legende="n8n : un nœud Agent IA. À gauche les données vérifiées par le robot, au centre la consigne, à droite la réponse structurée (catégorie, urgence, brouillon). Un humain valide avant l'envoi."><img src="img/n8n-agent.jpg" alt="Nœud AI Agent dans n8n" loading="lazy" width="1200" height="499"><span>n8n · agent IA</span></button>
+  </div>
+
+  <div class="butin">
+    <p class="butin-tag">À retenir</p>
+    <ul>
+      <li>Variables, conditions, boucles : avec ces trois briques, tu fais déjà 80 % des robots.</li>
+      <li><b>Jamais de coordonnées écran</b> : des sélecteurs stables.</li>
+      <li>API &gt; base de données &gt; interface &gt; image : plus on descend, plus c'est fragile.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ NIVEAU 7 ============ -->
+<section class="niveau tier-avance" id="n7" aria-labelledby="n7-titre">
+  <header class="niveau-tete">
+    <p class="niveau-num">Niveau 7 · Avancé</p>
+    <h2 id="n7-titre">Construis ton robot</h2>
+  </header>
+  <div class="bip">
+    <span class="bip-tete" data-sprite="robot" data-echelle="3" data-anim="robot2"></span>
+    <p class="bip-texte" data-typer>À toi de jouer ! Mes blocs sont tombés en vrac. Remets-les dans le bon ordre et je traite les factures. Si tu te trompes, je te dirai où je bloque.</p>
+  </div>
+
+  <div class="panneau">
+    <h3>Le modèle en 4 temps</h3>
+    <p>Presque tous les robots suivent le même squelette, appelé <b>modèle transactionnel</b> :</p>
+    <ol class="quatre-temps">
+      <li><b>Initialisation</b><span>ouvrir les applications, lire la configuration</span></li>
+      <li><b>Récupération</b><span>prendre l'élément suivant (une ligne, un fichier)</span></li>
+      <li><b>Traitement</b><span>contrôler, saisir, gérer l'exception</span></li>
+      <li><b>Fin</b><span>fermer, faire le rapport, prévenir</span></li>
+    </ol>
+  </div>
+
+  <div class="mission" data-mission="n7">
+    <p class="mission-tag">Mission 7</p>
+    <h3>Le robot des factures</h3>
+    <p>Touche les blocs de la réserve <b>dans l'ordre</b> pour construire le flux. Touche un bloc du flux pour le renvoyer dans la réserve.</p>
+    <div class="atelier">
+      <div class="atelier-col">
+        <p class="atelier-titre">Réserve</p>
+        <div class="reserve" id="reserve"></div>
+      </div>
+      <div class="atelier-col">
+        <p class="atelier-titre">Ton flux <span class="num" id="flux-compte">0/8</span></p>
+        <ol class="mon-flux" id="mon-flux"></ol>
+      </div>
+    </div>
+    <div class="demo-commandes">
+      <button class="px-btn vert" type="button" id="btn-executer">▶ Exécuter</button>
+      <button class="px-btn" type="button" id="btn-indice">? Indice</button>
+      <button class="px-btn" type="button" id="btn-vider">↺ Vider</button>
+    </div>
+    <div class="console" id="console-n7" aria-live="polite"></div>
+  </div>
+
+  <div class="butin">
+    <p class="butin-tag">À retenir</p>
+    <ul>
+      <li>On ouvre les applications <b>une fois</b>, avant la boucle, et on les ferme une fois, après.</li>
+      <li>Dans la boucle : <b>contrôler avant de saisir</b>, puis tracer.</li>
+      <li>Une facture en erreur n'arrête pas les autres : chaque transaction est indépendante.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ NIVEAU 8 ============ -->
+<section class="niveau tier-avance" id="n8" aria-labelledby="n8-titre">
+  <header class="niveau-tete">
+    <p class="niveau-num">Niveau 8 · Avancé</p>
+    <h2 id="n8-titre">Quand ça casse</h2>
+  </header>
+  <div class="bip">
+    <span class="bip-tete" data-sprite="robot" data-echelle="3" data-anim="robot2"></span>
+    <p class="bip-texte" data-typer>Je vais forcément rencontrer des erreurs. Ce qui fait un bon robot, ce n'est pas de ne jamais tomber : c'est de savoir quoi faire quand ça arrive.</p>
+  </div>
+
+  <div class="grille-2">
+    <div class="panneau exc-metier">
+      <p class="exc-lettre">M</p>
+      <h3>Exception métier</h3>
+      <p>La <b>donnée</b> ne respecte pas une règle : facture sans n° de commande, montant négatif, client inconnu.</p>
+      <p class="exc-action"><b>Réaction :</b> pas de nouvel essai, ça ne changerait rien. On note la raison et on transmet à un humain.</p>
+    </div>
+    <div class="panneau exc-systeme">
+      <p class="exc-lettre">S</p>
+      <h3>Exception système</h3>
+      <p>Un problème <b>technique</b> : site indisponible, bouton introuvable, délai dépassé.</p>
+      <p class="exc-action"><b>Réaction :</b> réessayer, puis redémarrer l'application, puis alerter si ça persiste.</p>
+    </div>
+  </div>
+  <p class="regle-or"><span data-sprite="eclair" data-echelle="3"></span><span>Tout journaliser · ne jamais avaler une erreur en silence · une capture d'écran en cas d'échec · alerter la bonne personne.</span></p>
+
+  <div class="panneau">
+    <h3>Démo : un lot de 6 factures</h3>
+    <p>Regarde comment le robot traite le lot. Une facture a un problème de données, une autre tombe sur une panne du site.</p>
+    <div class="lot" id="lot"></div>
+    <div class="demo-commandes"><button class="px-btn bleu" type="button" id="btn-lot">▶ Lancer le lot</button></div>
+    <div class="console" id="console-lot" aria-live="polite"></div>
+    <figure class="capture-vraie">
+      <img src="img/portail-erreur.jpg" alt="Formulaire web affichant : Erreur 503, service momentanément indisponible. Réessayez." loading="lazy" width="880" height="450">
+      <figcaption>En vrai : un portail d'entraînement qui renvoie une erreur 503 au hasard. Le robot doit réessayer, pas abandonner.</figcaption>
+    </figure>
+  </div>
+
+  <div class="mission" data-mission="n8">
+    <p class="mission-tag">Mission 8</p>
+    <h3>Métier ou système ?</h3>
+    <div class="quiz" id="quiz-n8"></div>
+  </div>
+
+  <div class="butin">
+    <p class="butin-tag">À retenir</p>
+    <ul>
+      <li>Métier = la donnée est fausse → <b>un humain</b>. Système = la technique coince → <b>réessayer</b>.</li>
+      <li>Une erreur sur un élément <b>ne bloque pas le lot</b>.</li>
+      <li>Chaque étape laisse une trace : quoi, quand, quel résultat.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ NIVEAU 9 ============ -->
+<section class="niveau tier-expert" id="n9" aria-labelledby="n9-titre">
+  <header class="niveau-tete">
+    <p class="niveau-num">Niveau 9 · Expert</p>
+    <h2 id="n9-titre">Sécurité et gouvernance</h2>
+  </header>
+  <div class="bip">
+    <span class="bip-tete" data-sprite="robot" data-echelle="3" data-anim="robot2"></span>
+    <p class="bip-texte" data-typer>Un robot, c'est un utilisateur comme un autre, avec des accès. Mal protégé, je deviens une porte d'entrée. Bien encadré, je suis plus traçable qu'un humain.</p>
+  </div>
+
+  <h3 class="titre-bloc">Les monstres à combattre</h3>
+  <div class="monstres">
+    <div class="monstre"><span data-sprite="bug" data-echelle="2"></span><b>Vol d'identifiants</b><p>Mot de passe écrit dans le flux, partagé, jamais changé.</p></div>
+    <div class="monstre"><span data-sprite="bug" data-echelle="2"></span><b>Accès excessifs</b><p>Robot administrateur « pour que ça marche ».</p></div>
+    <div class="monstre"><span data-sprite="bug" data-echelle="2"></span><b>Données exposées</b><p>Journaux, captures d'écran et fichiers temporaires remplis de données perso.</p></div>
+    <div class="monstre"><span data-sprite="bug" data-echelle="2"></span><b>Fraude interne</b><p>Des actions de robot que personne ne vérifie.</p></div>
+    <div class="monstre"><span data-sprite="bug" data-echelle="2"></span><b>Robots fantômes</b><p>Des robots créés dans un coin, sans propriétaire (<em>shadow RPA</em>).</p></div>
+    <div class="monstre"><span data-sprite="bug" data-echelle="2"></span><b>Détournement</b><p>Usurpation d'identité, texte piégé envoyé à un chatbot.</p></div>
+  </div>
+
+  <h3 class="titre-bloc">Ton équipement</h3>
+  <div class="defile">
+    <table class="table-px">
+      <thead><tr><th>Domaine</th><th>Bonne pratique</th></tr></thead>
+      <tbody>
+        <tr><td><span data-sprite="cadenas" data-echelle="2"></span> Identifiants</td><td>Dans un <b>coffre-fort de secrets</b>, changés régulièrement. Jamais en clair dans le flux.</td></tr>
+        <tr><td><span data-sprite="bouclier" data-echelle="2"></span> Comptes</td><td>Un <b>compte de service dédié</b> par robot, jamais le compte personnel de quelqu'un.</td></tr>
+        <tr><td><span data-sprite="bouclier" data-echelle="2"></span> Droits</td><td><b>Moindre privilège</b> : juste ce qu'il faut, rien de plus.</td></tr>
+        <tr><td><span data-sprite="cadenas" data-echelle="2"></span> Données</td><td>Chiffrées, <b>masquées dans les journaux</b>, gardées le temps nécessaire (RGPD).</td></tr>
+        <tr><td><span data-sprite="loupe" data-echelle="2"></span> Code</td><td>Relu par un autre, testé avant publication, <b>versionné</b> (Git).</td></tr>
+        <tr><td><span data-sprite="engrenage" data-echelle="2"></span> Environnements</td><td><b>Développement → test → production</b>, bien séparés.</td></tr>
+        <tr><td><span data-sprite="loupe" data-echelle="2"></span> Contrôle</td><td><b>Séparation des tâches</b> : qui construit le robot ne le met pas en production.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grille-2">
+    <div class="panneau">
+      <h3>La piste d'audit</h3>
+      <p>Pour chaque exécution, on doit pouvoir répondre à : <b>qui</b> a lancé le robot, <b>quand</b>, avec <b>quelle version</b>, sur <b>quelles données</b>, avec <b>quel résultat</b>. Les journaux sont protégés et conservés.</p>
+    </div>
+    <div class="panneau">
+      <h3>Les versions</h3>
+      <p class="version-ex"><span class="num">2</span>.<span class="num">1</span>.<span class="num">4</span></p>
+      <p><b>Majeure</b> : le processus change. <b>Mineure</b> : une règle métier évolue. <b>Correctif</b> : un sélecteur ou un bug réparé. On peut toujours revenir à la version d'avant.</p>
+    </div>
+  </div>
+
+  <div class="mission" data-mission="n9">
+    <p class="mission-tag">Mission 9</p>
+    <h3>Bon réflexe ou faute grave ?</h3>
+    <div class="quiz" id="quiz-n9"></div>
+  </div>
+
+  <div class="butin">
+    <p class="butin-tag">À retenir</p>
+    <ul>
+      <li>Un robot = <b>un compte dédié</b>, le moindre privilège, des secrets dans un coffre.</li>
+      <li>Données perso : on minimise, on masque, on ne garde pas plus que nécessaire.</li>
+      <li>Chaque robot a <b>un propriétaire</b> et laisse une piste d'audit complète.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ NIVEAU 10 ============ -->
+<section class="niveau tier-expert" id="n10" aria-labelledby="n10-titre">
+  <header class="niveau-tete">
+    <p class="niveau-num">Niveau 10 · Expert</p>
+    <h2 id="n10-titre">Piloter et faire évoluer</h2>
+  </header>
+  <div class="bip">
+    <span class="bip-tete" data-sprite="robot" data-echelle="3" data-anim="robot2"></span>
+    <p class="bip-texte" data-typer>Mettre un robot en production, c'est le début de l'histoire. Il faut me surveiller, prouver que je rapporte, m'améliorer… et un jour me mettre à la retraite.</p>
+  </div>
+
+  <h3 class="titre-bloc">Les indicateurs à surveiller</h3>
+  <div class="defile">
+    <table class="table-px">
+      <thead><tr><th>Indicateur</th><th>Calcul</th><th>Si ça bouge…</th></tr></thead>
+      <tbody>
+        <tr><td>Taux de réussite</td><td>réussies ÷ reçues</td><td>Chute brutale : l'écran d'un logiciel a sans doute changé.</td></tr>
+        <tr><td>Exceptions métier</td><td>exceptions métier ÷ reçues</td><td>La qualité des données en amont se dégrade.</td></tr>
+        <tr><td>Échecs système</td><td>échecs techniques ÷ reçues</td><td>Le robot manque de robustesse.</td></tr>
+        <tr><td>Durée moyenne</td><td>temps total ÷ traitées</td><td>Hausse : attentes ou réessais en série.</td></tr>
+        <tr><td>Temps économisé</td><td>traitées × (manuel − robot)</td><td>La valeur créée, à montrer à la direction.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panneau calc-roi" id="calc-roi">
+    <h3>Outil : calcule le ROI de ton robot</h3>
+    <p>Le <b>ROI</b> (retour sur investissement) compare ce que le robot fait gagner à ce qu'il coûte : (gain − coût) ÷ coût.</p>
+    <div class="roi-champs">
+      <label>Dossiers par mois<input type="number" id="roi-vol" value="800" min="0" inputmode="numeric"></label>
+      <label>Minutes à la main, par dossier<input type="number" id="roi-man" value="10" min="0" step="0.5" inputmode="decimal"></label>
+      <label>Minutes avec le robot<input type="number" id="roi-rob" value="1" min="0" step="0.5" inputmode="decimal"></label>
+      <label>Coût d'une heure de travail (€)<input type="number" id="roi-taux" value="35" min="0" inputmode="decimal"></label>
+      <label>Coût du robot par an (€)<input type="number" id="roi-cout" value="12000" min="0" inputmode="numeric"></label>
+    </div>
+    <div class="roi-resultats" aria-live="polite">
+      <div><p class="roi-label">Heures gagnées par an</p><p class="roi-chiffre num" id="roi-h">—</p></div>
+      <div><p class="roi-label">Gain par an</p><p class="roi-chiffre num" id="roi-g">—</p></div>
+      <div><p class="roi-label">ROI</p><p class="roi-chiffre num" id="roi-pct">—</p></div>
+      <div><p class="roi-label">Remboursé en</p><p class="roi-chiffre num" id="roi-mois">—</p></div>
+    </div>
+  </div>
+
+  <h3 class="titre-bloc">Le cycle de vie d'un robot</h3>
+  <div class="cycle" id="cycle">
+    <div class="cycle-etape"><b>Identifier</b><span>idée, score, business case</span></div>
+    <div class="cycle-etape"><b>Concevoir</b><span>PDD, validation métier et sécurité</span></div>
+    <div class="cycle-etape"><b>Développer</b><span>relecture, recette</span></div>
+    <div class="cycle-etape"><b>Déployer</b><span>check-list, suivi rapproché</span></div>
+    <div class="cycle-etape"><b>Superviser</b><span>journaux, indicateurs, alertes</span></div>
+    <div class="cycle-etape"><b>Optimiser</b><span>corriger, ajuster les règles</span></div>
+    <div class="cycle-etape"><b>Retirer</b><span>couper les accès, archiver</span></div>
+  </div>
+  <div class="demo-commandes"><button class="px-btn" type="button" id="btn-cycle">▶ Animer le cycle</button></div>
+
+  <h3 class="titre-bloc">Robots et IA : les 5 degrés d'autonomie</h3>
+  <p class="intro-bloc">Plus on monte, plus la machine décide seule. Touche une marche.</p>
+  <div class="escalier" id="escalier">
+    <div class="marches" id="marches"></div>
+    <div class="escalier-texte" id="escalier-texte" aria-live="polite"></div>
+  </div>
+
+  <h3 class="titre-bloc">Qui fait quoi : la matrice RACI</h3>
+  <div class="defile">
+    <table class="table-px raci">
+      <thead><tr><th>Phase</th><th>Métier</th><th>Dév.</th><th>Exploitation</th><th>Sécurité</th><th>Centre d'excellence</th></tr></thead>
+      <tbody>
+        <tr><td>Conception</td><td>A</td><td>R</td><td>I</td><td>C</td><td>C</td></tr>
+        <tr><td>Développement</td><td>C</td><td>R</td><td>I</td><td>C</td><td>A</td></tr>
+        <tr><td>Déploiement</td><td>I</td><td>C</td><td>R</td><td>C</td><td>A</td></tr>
+        <tr><td>Supervision</td><td>I</td><td>C</td><td>R</td><td>I</td><td>A</td></tr>
+        <tr><td>Optimisation</td><td>A</td><td>R</td><td>C</td><td>I</td><td>C</td></tr>
+        <tr><td>Retrait</td><td>A</td><td>C</td><td>R</td><td>C</td><td>I</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><b>R</b> réalise · <b>A</b> approuve (un seul par ligne) · <b>C</b> consulté · <b>I</b> informé.</p>
+
+  <div class="mission" data-mission="n10">
+    <p class="mission-tag">Mission 10</p>
+    <h3>Le tableau de bord s'affole</h3>
+    <div class="quiz" id="quiz-n10"></div>
+  </div>
+
+  <div class="butin">
+    <p class="butin-tag">À retenir</p>
+    <ul>
+      <li>On mesure : réussite, exceptions, durée, temps gagné, ROI.</li>
+      <li>L'IA est <b>probabiliste</b> : seuil de confiance, validation humaine, surveillance.</li>
+      <li>Un robot a un cycle de vie complet, <b>jusqu'au retrait</b> et à la coupure de ses accès.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ BOSS ============ -->
+<section class="niveau tier-boss" id="boss" aria-labelledby="boss-titre">
+  <header class="niveau-tete">
+    <p class="niveau-num">Boss final</p>
+    <h2 id="boss-titre">Le Bug Géant</h2>
+  </header>
+  <div class="arene" id="arene">
+    <div class="arene-hud">
+      <div><p class="arene-nom">Toi</p><div class="vies" id="vies-joueur"></div></div>
+      <div class="droite"><p class="arene-nom">Bug Géant</p><div class="pv-barre"><span id="pv-boss"></span></div></div>
+    </div>
+    <div class="arene-scene">
+      <span class="combattant joueur" id="sprite-joueur" data-sprite="robot" data-echelle="5" data-anim="robot2"></span>
+      <span class="combattant boss" id="sprite-boss" data-sprite="bug" data-echelle="6" data-anim="bug2" data-vitesse="300"></span>
+    </div>
+    <div class="quiz quiz-boss" id="quiz-boss"></div>
+  </div>
+  <div class="certificat" id="certificat" hidden>
+    <span data-sprite="trophee" data-echelle="6"></span>
+    <p class="cert-sur">Certificat RPA Quest</p>
+    <p class="cert-nom" id="cert-nom">Héros anonyme</p>
+    <p>a vaincu le Bug Géant et maîtrise les bases de la RPA, du robot qui imite jusqu'au pilotage.</p>
+    <p class="cert-date" id="cert-date"></p>
+    <form class="cert-form" id="cert-form">
+      <label for="cert-saisie">Ton nom sur le certificat</label>
+      <div class="cert-ligne"><input id="cert-saisie" type="text" maxlength="40" autocomplete="name"><button class="px-btn jaune" type="submit">Valider</button></div>
+      <button class="px-btn" type="button" id="btn-imprimer">Imprimer</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ ANNEXES ============ -->
+<section class="annexes" id="annexes" aria-labelledby="annexes-titre">
+  <h2 class="titre-section" id="annexes-titre">Le coffre</h2>
+  <p class="sous-titre">Tout ce qu'il faut garder sous la main.</p>
+
+  <h3 class="titre-bloc">Les outils</h3>
+  <div class="outils">
+    <div class="outil"><b>Power Automate Desktop</b><span class="tag-px gratuit">gratuit</span><p>Microsoft, inclus dans Windows. Idéal pour débuter : on glisse des actions, on enregistre ses clics.</p></div>
+    <div class="outil"><b>UiPath</b><span class="tag-px gratuit">version gratuite</span><p>Le plus complet, grosse communauté, formation gratuite (UiPath Academy). Studio + Orchestrator + Robots.</p></div>
+    <div class="outil"><b>n8n</b><span class="tag-px gratuit">open source</span><p>Workflows visuels dans le navigateur, très fort pour relier des API et brancher des agents IA. Installable chez soi.</p></div>
+    <div class="outil"><b>Power Automate (cloud)</b><p>La version en ligne : relier Outlook, Teams, SharePoint, Excel en ligne… sans écran à piloter.</p></div>
+    <div class="outil"><b>Automation Anywhere</b><p>Plateforme cloud, robots pour le web, beaucoup utilisée en entreprise.</p></div>
+    <div class="outil"><b>Blue Prism</b><p>Gouvernance très forte, choisie par les banques et les grands groupes réglementés.</p></div>
+  </div>
+
+  <h3 class="titre-bloc">Les 10 commandements du robot</h3>
+  <ol class="commandements">
+    <li>Une API existe ? Tu l'utiliseras avant l'écran.</li>
+    <li>Le processus, tu simplifieras avant de l'automatiser.</li>
+    <li>Le PDD, le métier validera avant le premier bloc.</li>
+    <li>Des sélecteurs stables, jamais des coordonnées.</li>
+    <li>Contrôler avant de saisir, toujours.</li>
+    <li>Une erreur métier, à un humain tu la confieras.</li>
+    <li>Une erreur système, tu réessaieras puis alerteras.</li>
+    <li>Chaque transaction, tu journaliseras.</li>
+    <li>Un compte dédié, le moindre privilège, un coffre pour les secrets.</li>
+    <li>Mesurer, améliorer, et un jour retirer ton robot.</li>
+  </ol>
+
+  <h3 class="titre-bloc">L'inventaire (glossaire)</h3>
+  <div class="glossaire-outils">
+    <label for="filtre-glossaire" class="sr">Chercher un mot</label>
+    <input type="search" id="filtre-glossaire" placeholder="Chercher un mot : sélecteur, API, KPI…">
+  </div>
+  <dl class="glossaire" id="glossaire"></dl>
+</section>
+</main>
+
+<footer class="pied">
+  <span data-sprite="robotJoie" data-echelle="3"></span>
+  <p>RPA Quest · un cours libre pour apprendre la RPA en jouant. Pixel art fait main.</p>
+  <p class="pied-petit">Polices : Press Start 2P, Pixelify Sans, IBM Plex Mono.</p>
+</footer>
+
+<dialog class="loupe-dialog" id="loupe">
+  <form method="dialog"><button class="px-btn petit fermer" aria-label="Fermer">✕</button></form>
+  <img id="loupe-img" alt="">
+  <p id="loupe-legende"></p>
+</dialog>
+
+<div class="pop-xp" id="pop-xp" aria-hidden="true"></div>
+
+<script src="js/sprites.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
+<script src="js/missions.js?v=3"></script>
+</body>
+</html>
