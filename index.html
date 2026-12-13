@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Pixelify+Sans:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 <a class="saut" href="#carte">Aller à la carte des niveaux</a>
@@ -23,7 +23,7 @@
   </a>
   <div class="hud-xp" aria-live="polite">
     <span class="hud-rang" id="hud-rang">Stagiaire</span>
-    <span class="xp-barre" role="progressbar" aria-label="Expérience" aria-valuemin="0" aria-valuemax="610" aria-valuenow="0" id="xp-barre"><span class="xp-rempli" id="xp-rempli"></span></span>
+    <span class="xp-barre" role="progressbar" aria-label="Expérience" aria-valuemin="0" aria-valuemax="690" aria-valuenow="0" id="xp-barre"><span class="xp-rempli" id="xp-rempli"></span></span>
     <span class="hud-nombre"><span id="hud-xp">0</span> XP</span>
   </div>
   <div class="hud-actions">
@@ -42,6 +42,7 @@
     <p class="accroche">Apprends à créer des <strong>robots logiciels</strong> qui font à ta place les tâches répétitives de l'ordinateur. Du tout premier clic jusqu'au niveau expert : sécurité, exceptions, pilotage et IA.</p>
     <div class="titre-boutons">
       <a class="px-btn jaune" href="#n1" id="btn-continuer">▶ Commencer</a>
+      <a class="px-btn bleu" href="#tutos">Tutos pas à pas</a>
       <a class="px-btn" href="#carte">Voir la carte</a>
     </div>
     <p class="clignote" aria-hidden="true">— APPUIE SUR START —</p>
@@ -90,12 +91,37 @@
         <li><a class="noeud" href="#n10" data-noeud="n10"><span class="noeud-num">10</span><span class="noeud-nom">Piloter</span></a></li>
       </ol>
     </div>
+    <div class="ile ile-tuto">
+      <p class="ile-nom">Tutos pratiques · sur de vraies captures</p>
+      <ol class="ile-noeuds">
+        <li><a class="noeud" href="#tutos" data-noeud="tuto-pad" data-tuto="pad"><span class="noeud-num">A</span><span class="noeud-nom">Ton premier flux dans Power Automate Desktop</span></a></li>
+        <li><a class="noeud" href="#tutos" data-noeud="tuto-n8n" data-tuto="n8n"><span class="noeud-num">B</span><span class="noeud-nom">Un agent IA avec validation humaine (n8n)</span></a></li>
+      </ol>
+    </div>
     <div class="ile ile-boss">
       <p class="ile-nom">Boss final</p>
       <a class="noeud noeud-chateau" href="#boss" data-noeud="boss"><span data-sprite="chateau" data-echelle="3"></span><span class="noeud-nom">Le Bug Géant</span></a>
     </div>
   </div>
   <p class="carte-pied"><button type="button" class="lien-discret" id="btn-reset">Effacer ma progression</button></p>
+</section>
+
+<!-- ============ TUTOS ============ -->
+<section class="niveau tier-tuto" id="tutos" aria-labelledby="tutos-titre">
+  <header class="niveau-tete">
+    <p class="niveau-num">Bonus · Pratique</p>
+    <h2 id="tutos-titre">Tutos pas à pas</h2>
+  </header>
+  <div class="bip">
+    <span class="bip-tete" data-sprite="robot" data-echelle="3" data-anim="robot2"></span>
+    <p class="bip-texte" data-typer>Place à la pratique ! Chaque étape est une vraie capture d'écran. Les numéros jaunes montrent où cliquer, et je t'explique à chaque fois pourquoi.</p>
+  </div>
+  <div class="tuto-onglets" role="tablist" aria-label="Choisir un tuto">
+    <button type="button" role="tab" class="tuto-onglet actif" data-tuto="pad" aria-selected="true"><span class="onglet-lettre">A</span><span><b>Power Automate Desktop</b><small>Ton premier flux : Excel, boucle, condition, fichier · 14 étapes</small></span></button>
+    <button type="button" role="tab" class="tuto-onglet" data-tuto="n8n" aria-selected="false"><span class="onglet-lettre">B</span><span><b>Agent IA dans n8n</b><small>IA, garde-fou, validation humaine, journal · 17 étapes</small></span></button>
+  </div>
+  <div class="tuto" id="tuto" aria-live="polite"></div>
+  <p class="note">Les flèches ← → du clavier passent d'une étape à l'autre. Captures prises pendant un projet de formation ; les informations personnelles sont floutées ou masquées.</p>
 </section>
 
 <!-- ============ NIVEAU 1 ============ -->
@@ -845,14 +871,15 @@
 
 <dialog class="loupe-dialog" id="loupe">
   <form method="dialog"><button class="px-btn petit fermer" aria-label="Fermer">✕</button></form>
-  <img id="loupe-img" alt="">
+  <div class="loupe-cadre" id="loupe-cadre"><img id="loupe-img" alt=""></div>
   <p id="loupe-legende"></p>
 </dialog>
 
 <div class="pop-xp" id="pop-xp" aria-hidden="true"></div>
 
-<script src="js/sprites.js?v=3"></script>
-<script src="js/app.js?v=3"></script>
-<script src="js/missions.js?v=3"></script>
+<script src="js/sprites.js?v=5"></script>
+<script src="js/app.js?v=5"></script>
+<script src="js/missions.js?v=5"></script>
+<script src="js/tutos.js?v=5"></script>
 </body>
 </html>

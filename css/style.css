@@ -167,6 +167,9 @@ h1 { font-family: var(--f-hud); font-weight: 400; font-size: clamp(36px, 6.4vw, 
 .ile-avance { --c: var(--orange); }
 .ile-expert { --c: var(--rouge); }
 .ile-boss { --c: var(--jaune); display: flex; flex-direction: column; }
+.ile-tuto { --c: var(--cyan); grid-column: 1 / -1; order: 10; }
+.ile-tuto .ile-noeuds { grid-template-columns: 1fr 1fr; }
+.ile-tuto .noeud-num { color: var(--nuit); }
 .ile-nom { font: 10px var(--f-hud); color: var(--c); margin-bottom: 12px; }
 .ile-expert .ile-nom { color: #ff8a9c; }
 .ile-noeuds { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
@@ -194,6 +197,7 @@ h1 { font-family: var(--f-hud); font-weight: 400; font-size: clamp(36px, 6.4vw, 
 .tier-avance { --tier: var(--orange); --tier-clair: var(--jaune); }
 .tier-expert { --tier: var(--rouge); --tier-clair: #ff8a9c; }
 .tier-boss { --tier: var(--jaune); --tier-clair: var(--jaune); }
+.tier-tuto { --tier: var(--cyan); --tier-clair: var(--cyan); }
 .niveau-tete { margin-bottom: 26px; }
 .niveau-num { display: inline-block; font: 10px var(--f-hud); color: var(--nuit); background: var(--tier-clair); padding: 8px 10px; margin-bottom: 16px; box-shadow: 4px 4px 0 var(--bord); }
 .niveau h2 { font-size: clamp(30px, 5vw, 46px); letter-spacing: -.01em; text-shadow: 4px 4px 0 var(--bord); }
@@ -462,6 +466,7 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 24px; background: var
 .loupe-dialog { max-width: min(1200px, 94vw); width: 100%; padding: 16px; border: 0; background: var(--nuit); color: var(--blanc); box-shadow: 0 0 0 4px var(--jaune), 12px 12px 0 4px var(--abysse); }
 .loupe-dialog::backdrop { background: rgba(14, 15, 24, .85); }
 .loupe-dialog img { display: block; width: 100%; height: auto; }
+.loupe-cadre { position: relative; }
 .loupe-dialog p { margin: 12px 0 0; color: #d5dde4; }
 .loupe-dialog form { text-align: right; margin-bottom: 8px; }
 .capture-vraie { margin: 20px 0 0; }
@@ -608,6 +613,59 @@ input:focus-visible { outline-offset: 2px; box-shadow: inset 0 0 0 3px var(--jau
 .pied .sprite { margin: 0 auto 14px; }
 .pied-petit { font-size: 11px; }
 
+/* ---------- Tutos pas à pas ---------- */
+.tuto-onglets { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 22px; }
+.tuto-onglet {
+  display: flex; align-items: center; gap: 14px; margin: 4px; padding: 14px 16px; min-height: 64px; text-align: left; cursor: pointer;
+  border: 0; background: var(--cadre); color: var(--blanc); font: inherit;
+  box-shadow: 0 -4px 0 var(--abysse), 0 4px 0 var(--abysse), -4px 0 0 var(--abysse), 4px 0 0 var(--abysse), inset 0 -4px 0 rgba(0,0,0,.25);
+}
+.tuto-onglet:hover { background: var(--encre); }
+.tuto-onglet.actif { background: var(--marine); box-shadow: 0 -4px 0 var(--cyan), 0 4px 0 var(--cyan), -4px 0 0 var(--cyan), 4px 0 0 var(--cyan); }
+.onglet-lettre { flex: none; width: 40px; height: 40px; display: grid; place-items: center; font: 14px var(--f-hud); background: var(--cyan); color: var(--nuit); box-shadow: inset -4px -4px 0 rgba(0,0,0,.25); }
+.tuto-onglet b { display: block; font: 700 18px var(--f-titre); }
+.tuto-onglet small { display: block; font-size: 12px; color: var(--gris); margin-top: 2px; }
+.tuto { margin: 4px; padding: 20px 22px 22px; background: var(--cadre); box-shadow: 0 -4px 0 var(--abysse), 0 4px 0 var(--abysse), -4px 0 0 var(--abysse), 4px 0 0 var(--abysse); }
+.tuto-intro { color: var(--gris); font-size: 14px; max-width: 90ch; }
+.tuto-barre { display: flex; align-items: center; gap: 14px; margin: 14px 0 18px; scroll-margin-top: 84px; }
+.tuto-etape { font: 10px var(--f-hud); color: var(--cyan); white-space: nowrap; }
+.tuto-prog { flex: 1; height: 12px; background: var(--abysse); box-shadow: 0 0 0 3px var(--encre); }
+.tuto-prog span { display: block; height: 100%; background: repeating-linear-gradient(90deg, var(--cyan) 0 8px, var(--ciel) 8px 12px); transition: width .3s steps(6); }
+#tutos { max-width: 1400px; }
+.tuto-corps { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(300px, 1fr); gap: 24px; align-items: start; }
+.tuto-capture { margin: 0; }
+.tuto-zoom { position: relative; display: block; width: 100%; padding: 0; border: 0; background: var(--abysse); cursor: zoom-in; box-shadow: 0 0 0 4px var(--abysse), 8px 8px 0 4px rgba(0,0,0,.35); }
+.tuto-zoom img { display: block; width: 100%; height: auto; }
+.tuto-capture figcaption { margin-top: 12px; font-size: 12px; color: var(--gris); }
+.tuto-repere {
+  position: absolute; z-index: 2; width: 26px; height: 26px; margin: -13px 0 0 -13px;
+  display: grid; place-items: center; font: 11px/1 var(--f-hud); color: var(--nuit); background: var(--jaune);
+  box-shadow: 0 0 0 3px var(--nuit), 0 0 0 5px var(--jaune);
+  animation: repere 1.2s steps(2) infinite; pointer-events: none;
+}
+.tuto-repere.vise { background: var(--rouge); color: var(--blanc); animation: none; transform: scale(1.25); }
+@keyframes repere { 50% { box-shadow: 0 0 0 3px var(--nuit), 0 0 0 9px rgba(255, 205, 117, .55); } }
+.loupe-cadre .tuto-repere { width: 32px; height: 32px; margin: -16px 0 0 -16px; font-size: 13px; }
+.tuto-texte h3 { font-size: 24px; color: var(--blanc); margin-bottom: 14px; }
+.tuto-label { font: 9px var(--f-hud); color: var(--cyan); margin: 0 0 10px !important; }
+.tuto-clics { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 10px; }
+.tuto-clics li { display: flex; gap: 12px; align-items: flex-start; padding: 8px 10px; background: var(--encre); font-size: 14px; line-height: 1.5; cursor: default; }
+.tuto-clics li:hover { background: var(--ardoise); }
+.tuto-n { flex: none; width: 24px; height: 24px; display: grid; place-items: center; font: 10px var(--f-hud); background: var(--jaune); color: var(--nuit); margin-top: 1px; }
+.tuto-pourquoi { padding: 14px 16px; background: var(--abysse); box-shadow: inset 6px 0 0 var(--vert-clair); }
+.tuto-pourquoi .tuto-label { color: var(--vert-clair); }
+.tuto-pourquoi p { color: #d5dde4; font-size: 14px; margin: 0; }
+.tuto-astuce { margin: 14px 0 0 !important; padding: 12px 14px; font-size: 13px; color: #d5dde4; background: #2e2a24; box-shadow: inset 6px 0 0 var(--jaune); }
+.tuto-astuce b { color: var(--jaune); }
+.tuto-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 22px -4px 0; }
+.tuto-points { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.tuto-point { width: 14px; height: 14px; padding: 0; border: 0; cursor: pointer; background: var(--encre); box-shadow: inset -2px -2px 0 rgba(0,0,0,.3); }
+.tuto-point.vu { background: var(--ardoise); }
+.tuto-point.actif { background: var(--jaune); outline: 2px solid var(--blanc); outline-offset: 2px; }
+.tuto-point::after { content: ''; display: block; margin: -15px; width: 44px; height: 44px; }
+.tuto-fin { margin-top: 22px; }
+.tuto-fin .px-btn { margin: 8px; }
+
 /* ---------- XP qui s'envole ---------- */
 .pop-xp { position: fixed; z-index: 80; left: 50%; top: 84px; transform: translateX(-50%); font: 14px var(--f-hud); color: var(--jaune); text-shadow: 3px 3px 0 var(--rouge); pointer-events: none; opacity: 0; }
 .pop-xp.vole { animation: vole 1.4s steps(14) forwards; }
@@ -618,6 +676,7 @@ input:focus-visible { outline-offset: 2px; box-shadow: inset 0 0 0 3px var(--jau
   .carte { grid-template-columns: repeat(2, 1fr); }
   .ile-boss { grid-column: 1 / -1; }
   .noeud-chateau { flex-direction: row; }
+  .tuto-corps { grid-template-columns: 1fr; }
   .armes, .monstres, .outils, .galerie { grid-template-columns: repeat(2, 1fr); }
   .roi-champs { grid-template-columns: repeat(3, 1fr); }
   .cycle { grid-template-columns: repeat(4, 1fr); }
@@ -669,6 +728,14 @@ input:focus-visible { outline-offset: 2px; box-shadow: inset 0 0 0 3px var(--jau
   .marche small { display: none; }
   .table-px td:first-child { white-space: normal; }
   .cartes-vocab { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ile-tuto .ile-noeuds, .tuto-onglets { grid-template-columns: 1fr; }
+  .tuto { padding: 14px 12px 16px; }
+  .tuto-repere { width: 20px; height: 20px; margin: -10px 0 0 -10px; font-size: 9px; }
+  .tuto-texte h3 { font-size: 20px; }
+  .tuto-nav { flex-wrap: wrap; }
+  .tuto-nav .px-btn { flex: 1; }
+  .tuto-points { order: 3; width: 100%; gap: 10px; }
+  .tuto-point::after { margin: -8px; width: 30px; height: 30px; }
   .carte-vocab { height: 220px; }
   .carte-face { padding: 10px; }
   .carte-face.verso { font-size: 12px; }

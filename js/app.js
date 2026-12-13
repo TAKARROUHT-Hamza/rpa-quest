@@ -8,8 +8,8 @@
   /* ---------- Progression ---------- */
   const CLE = 'rpa-quest-v1';
   const MISSIONS = ['n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8', 'n9', 'n10', 'boss'];
-  const XP_MAX = 610;
-  const RANGS = [[0, 'Stagiaire'], [60, 'Apprenti robot'], [200, 'Développeur RPA'], [380, 'Architecte RPA'], [560, 'Maître des robots']];
+  const XP_MAX = 690;
+  const RANGS = [[0, 'Stagiaire'], [60, 'Apprenti robot'], [220, 'Développeur RPA'], [420, 'Architecte RPA'], [640, 'Maître des robots']];
 
   let etat = { xp: 0, fait: {}, gains: {}, son: false, nom: '' };
   try { etat = Object.assign(etat, JSON.parse(localStorage.getItem(CLE)) || {}); } catch (e) { /* rien */ }
@@ -231,6 +231,7 @@
   function initLoupe() {
     const d = $('#loupe');
     $$('.vignette').forEach((v) => v.addEventListener('click', () => {
+      $$('#loupe-cadre .tuto-repere').forEach((r) => r.remove());
       $('#loupe-img').src = v.dataset.grand;
       $('#loupe-img').alt = $('img', v).alt;
       $('#loupe-legende').textContent = v.dataset.legende;

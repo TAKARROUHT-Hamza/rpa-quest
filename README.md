@@ -12,6 +12,10 @@ Site 100 % statique (HTML, CSS, JavaScript), sans dépendance ni build.
 9. Sécurité et gouvernance · 10. Piloter et faire évoluer
 Boss final, outils, 10 commandements, glossaire.
 
+Tutos pas à pas sur de vraies captures (repères numérotés, où cliquer, pourquoi) :
+- A. Ton premier flux dans Power Automate Desktop (14 étapes)
+- B. Un agent IA avec validation humaine dans n8n (17 étapes)
+
 La progression (XP, étoiles, certificat) reste dans le navigateur (localStorage).
 
 ## Voir en local
